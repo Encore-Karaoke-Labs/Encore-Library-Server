@@ -1,3 +1,5 @@
+const semver = require("semver");
+
 const yauzl = require("yauzl");
 const path = require("path");
 const fs = require("fs");
@@ -24,6 +26,8 @@ let port = 7827;
 let audioFormats = ["wav", "mp3", "m4a"];
 let videoFormats = ["mp4", "mkv", "webm", "avi"];
 let midiFormats = ["mid", "kar"];
+
+const supportedVersion = "1.0.0";
 
 const logger = {
   info: (tag, msg) =>
@@ -59,6 +63,7 @@ app.get("/file", (req, res) => {
   let fileName = path.basename(req.query.path);
 
   res.header("Content-Disposition", `attachment; filename="${fileName}"`);
+  res.header("Content-Length", entry.uncompressedSize);
 
   yauzl.open(libraryName, { lazyEntries: true }, (err, zipfile) => {
     zipfile.openReadStream(entry, function (err, readStream) {
@@ -137,7 +142,11 @@ yauzl.open(libraryName, { lazyEntries: true }, (err, zipfile) => {
             logger.info("LIBRARY", `${libraryInformation.description}`);
             logger.info(
               "LIBRARY",
-              `Compatible with: ${libraryInformation.compatibleWith}`,
+              `Encore Library version: ${libraryInformation.compatibleWith}`,
+            );
+            logger.info(
+              "LIBRARY",
+              `Is compatible? ${semver.satisfies(libraryInformation.compatibleWith, supportedVersion)}`,
             );
           });
         });
