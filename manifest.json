@@ -1,0 +1,152 @@
+{
+  "compatibleWith": "1.0.0",
+  "year": "2026",
+  "title": "Kantahang Pankalahatan, Vol. 2 for Encore Karaoke",
+  "description": "KANTAHAN NA! I-daan mo nalang sa videoke 'yan! SING IT ALL with over 1,500+ tracks of varying eras and genres on Encore.",
+  "additionalContents": {
+    "soundFont": "soundfont.sf2",
+    "bumperImages": ["banners/1.png", "banners/2.png"],
+    "scoreNarrations": [
+      { "min": 0, "max": 19, "file": "sfx/scores2/0.wav" },
+      { "min": 20, "max": 49, "file": "sfx/scores2/20.wav" },
+      { "min": 50, "max": 69, "file": "sfx/scores2/50.wav" },
+      { "min": 70, "max": 99, "file": "sfx/scores2/70.wav" },
+      { "min": 100, "max": 100, "file": "sfx/scores2/100.wav" }
+    ],
+    "bgvCategories": [
+      {
+        "BGV_CATEGORY": "Philippines",
+        "BGV_LIST": [
+          "bgv/philippines/1.mp4",
+          "bgv/philippines/2.mp4",
+          "bgv/philippines/3.mp4",
+          "bgv/philippines/4.mp4",
+          "bgv/philippines/5.mp4",
+          "bgv/philippines/6.mp4",
+          "bgv/philippines/7.mp4",
+          "bgv/philippines/8.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "Japan",
+        "BGV_LIST": [
+          "bgv/japan/1.mp4",
+          "bgv/japan/2.mp4",
+          "bgv/japan/3.mp4",
+          "bgv/japan/4.mp4",
+          "bgv/japan/5.mp4",
+          "bgv/japan/6.mp4",
+          "bgv/japan/7.mp4",
+          "bgv/japan/8.mp4",
+          "bgv/japan/9.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "Event",
+        "BGV_LIST": [
+          "bgv/event/1.mp4",
+          "bgv/event/2.mp4",
+          "bgv/event/3.mp4",
+          "bgv/event/4.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "BMX",
+        "BGV_LIST": [
+          "bgv/bmx/1.mp4",
+          "bgv/bmx/2.mp4",
+          "bgv/bmx/3.mp4",
+          "bgv/bmx/4.mp4",
+          "bgv/bmx/5.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "Gaming",
+        "BGV_LIST": [
+          "bgv/gaming/Cinematic.mp4",
+          "bgv/gaming/DOLLY-CLOSEUP-ToLobbySpawn1.mp4",
+          "bgv/gaming/DOLLY-CLOSEUP-ToPlayer1.mp4",
+          "bgv/gaming/DOLLY-CLOSEUP-ToStairs1.mp4",
+          "bgv/gaming/DOLLY-CLOSEUP-ToStairs2.mp4",
+          "bgv/gaming/PAN-FAR-Pathway1.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "Your Name",
+        "BGV_LIST": [
+          "bgv/anime/your name/1.mp4",
+          "bgv/anime/your name/2.mp4",
+          "bgv/anime/your name/3.mp4",
+          "bgv/anime/your name/4.mp4",
+          "bgv/anime/your name/5.mp4",
+          "bgv/anime/your name/6.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "Horimiya",
+        "BGV_LIST": [
+          "bgv/anime/horimiya/1.mp4",
+          "bgv/anime/horimiya/2.mp4",
+          "bgv/anime/horimiya/3.mp4",
+          "bgv/anime/horimiya/4.mp4",
+          "bgv/anime/horimiya/5.mp4",
+          "bgv/anime/horimiya/6.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "5 Centimeters Per Second",
+        "BGV_LIST": [
+          "bgv/anime/5 centimeters per second/1.mp4",
+          "bgv/anime/5 centimeters per second/2.mp4",
+          "bgv/anime/5 centimeters per second/3.mp4",
+          "bgv/anime/5 centimeters per second/4.mp4",
+          "bgv/anime/5 centimeters per second/5.mp4",
+          "bgv/anime/5 centimeters per second/6.mp4",
+          "bgv/anime/5 centimeters per second/7.mp4",
+          "bgv/anime/5 centimeters per second/8.mp4",
+          "bgv/anime/5 centimeters per second/9.mp4",
+          "bgv/anime/5 centimeters per second/10.mp4",
+          "bgv/anime/5 centimeters per second/11.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "Bocchi the Rock!",
+        "BGV_LIST": [
+          "bgv/anime/bocchi the rock/1.mp4",
+          "bgv/anime/bocchi the rock/2.mp4",
+          "bgv/anime/bocchi the rock/3.mp4",
+          "bgv/anime/bocchi the rock/4.mp4",
+          "bgv/anime/bocchi the rock/5.mp4",
+          "bgv/anime/bocchi the rock/6.mp4",
+          "bgv/anime/bocchi the rock/7.mp4",
+          "bgv/anime/bocchi the rock/8.mp4",
+          "bgv/anime/bocchi the rock/9.mp4",
+          "bgv/anime/bocchi the rock/10.mp4",
+          "bgv/anime/bocchi the rock/11.mp4",
+          "bgv/anime/bocchi the rock/12.mp4",
+          "bgv/anime/bocchi the rock/13.mp4",
+          "bgv/anime/bocchi the rock/14.mp4"
+        ]
+      },
+      {
+        "BGV_CATEGORY": "Platinum",
+        "BGV_LIST": [
+          "bgv/3dplatinum/MIDI00.mp4",
+          "bgv/3dplatinum/MIDI01.mp4",
+          "bgv/3dplatinum/MIDI03.mp4",
+          "bgv/3dplatinum/MIDI04.mp4",
+          "bgv/3dplatinum/MIDI05.mp4",
+          "bgv/3dplatinum/MIDI06.mp4",
+          "bgv/3dplatinum/MIDI07.mp4",
+          "bgv/3dplatinum/MIDI08.mp4",
+          "bgv/3dplatinum/MIDI09.mp4",
+          "bgv/3dplatinum/MIDI10.mp4",
+          "bgv/3dplatinum/MIDI11.mp4",
+          "bgv/3dplatinum/MIDI12.mp4",
+          "bgv/3dplatinum/MIDI13.mp4",
+          "bgv/3dplatinum/MIDI14.mp4"
+        ]
+      }
+    ]
+  }
+}

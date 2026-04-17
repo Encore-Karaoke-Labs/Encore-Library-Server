@@ -1,0 +1,21 @@
+{
+  "name": "encore-library-server",
+  "version": "1.0.0",
+  "description": "A way to serve Encore Karaoke libraries. Designed for the Encore Library Manager app.",
+  "keywords": [
+    "zip",
+    "karaoke"
+  ],
+  "license": "MIT",
+  "author": "Encore Karaoke Labs",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "yauzl": "^3.3.0"
+  }
+}
