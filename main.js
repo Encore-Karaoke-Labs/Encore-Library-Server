@@ -3,6 +3,7 @@ const config = require("./config");
 const semver = require("semver");
 const crypto = require("crypto");
 
+const contentDisposition = require("content-disposition");
 const yauzl = require("yauzl");
 const path = require("path");
 const fs = require("fs");
@@ -71,7 +72,10 @@ app.get("/file", (req, res) => {
   const entry = zipManifest[req.query.path];
   let fileName = path.basename(req.query.path);
 
-  res.header("Content-Disposition", `attachment; filename="${fileName}"`);
+  res.header(
+    "Content-Disposition",
+    `attachment; filename="${contentDisposition(fileName)}"`,
+  );
   res.header("Content-Length", entry.uncompressedSize);
 
   yauzl.open(libraryName, { lazyEntries: true }, (err, zipfile) => {
