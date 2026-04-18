@@ -1,4 +1,5 @@
 const Bonjour = require("bonjour-service").Bonjour;
+const config = require("./config");
 const semver = require("semver");
 const crypto = require("crypto");
 
@@ -7,10 +8,12 @@ const path = require("path");
 const fs = require("fs");
 
 const express = require("express");
+const http = require("http");
 const cors = require("cors");
 const { text } = require("stream/consumers");
 
 const app = express();
+const server = http.createServer(app);
 app.use(cors());
 
 const instance = new Bonjour();
@@ -27,7 +30,7 @@ let flatFileList = [];
 let libraryInformation = {};
 
 let libraryName = "EncoreLibrary.zip";
-let port = 7827;
+let port = config.serverPort || 0;
 
 let audioFormats = ["wav", "mp3", "m4a"];
 let videoFormats = ["mp4", "mkv", "webm", "avi"];
@@ -80,7 +83,7 @@ app.get("/file", (req, res) => {
 });
 
 app.get("/info", (req, res) => {
-  res.json(libraryInformation);
+  res.json({ serverName: config.serverName, libraryInformation });
 });
 
 app.get("/songs", (req, res) => {
@@ -163,18 +166,19 @@ yauzl.open(libraryName, { lazyEntries: true }, (err, zipfile) => {
   });
   zipfile.on("end", () => {
     zipfile.close();
-    instance.publish({
-      name: bonjourId,
-      type: "encore-server",
-      port: port,
-    });
-    instance.find({ type: "encore-server" }, function (service) {
-      if (service.name == bonjourId) {
-        logger.info("SERVER", "Server is now discoverable");
-      }
-    });
-    app.listen(port, () => {
-      logger.info("SERVER", `Listening at port ${port}`);
+    server.listen(port, () => {
+      let actualPort = server.address().port;
+      logger.info("SERVER", `Listening at port ${actualPort}`);
+      instance.publish({
+        name: bonjourId,
+        type: "encore-server",
+        port: actualPort,
+      });
+      instance.find({ type: "encore-server" }, (service) => {
+        if (service.name == bonjourId) {
+          logger.info("SERVER", "Server is now discoverable");
+        }
+      });
     });
   });
 });
