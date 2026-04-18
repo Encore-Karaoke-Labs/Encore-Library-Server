@@ -1,4 +1,6 @@
+const Bonjour = require("bonjour-service").Bonjour;
 const semver = require("semver");
+const crypto = require("crypto");
 
 const yauzl = require("yauzl");
 const path = require("path");
@@ -6,9 +8,13 @@ const fs = require("fs");
 
 const express = require("express");
 const cors = require("cors");
+const { text } = require("stream/consumers");
 
 const app = express();
 app.use(cors());
+
+const instance = new Bonjour();
+const bonjourId = `encore-library-${crypto.randomUUID()}`;
 
 let zipManifest = {};
 let fileList = {
@@ -157,6 +163,16 @@ yauzl.open(libraryName, { lazyEntries: true }, (err, zipfile) => {
   });
   zipfile.on("end", () => {
     zipfile.close();
+    instance.publish({
+      name: bonjourId,
+      type: "encore-server",
+      port: port,
+    });
+    instance.find({ type: "encore-server" }, function (service) {
+      if (service.name == bonjourId) {
+        logger.info("SERVER", "Server is now discoverable");
+      }
+    });
     app.listen(port, () => {
       logger.info("SERVER", `Listening at port ${port}`);
     });
