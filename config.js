@@ -1,4 +1,4 @@
 module.exports = {
   serverName: "Encore Library Server",
-  serverPort: 7827,
+  port: 7827,
 };

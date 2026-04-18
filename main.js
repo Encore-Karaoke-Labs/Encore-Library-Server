@@ -82,6 +82,14 @@ app.get("/file", (req, res) => {
   });
 });
 
+app.get("/getEntireLibrary", async (req, res) => {
+  let curPath = path.join(__dirname, libraryName);
+  let fileSize = (await fs.promises.stat(curPath)).size;
+  res.header("Content-Disposition", `attachment; filename="${libraryName}"`);
+  res.header("Content-Length", fileSize);
+  fs.createReadStream(curPath).pipe(res);
+});
+
 app.get("/info", (req, res) => {
   res.json({ serverName: config.serverName, libraryInformation });
 });
